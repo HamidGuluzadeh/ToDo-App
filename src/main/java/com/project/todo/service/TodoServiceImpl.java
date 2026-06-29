@@ -7,6 +7,7 @@ import com.project.todo.entity.TodoEntity;
 import com.project.todo.exception.EmptyRequest;
 import com.project.todo.exception.TodoNotFound;
 import com.project.todo.repository.TodoRepository;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -41,6 +42,7 @@ public class TodoServiceImpl implements TodoService {
     }
 
     @Override
+    @Transactional
     public TodoResponse createTodo(CreateTodoRequest request) {
         if (Objects.isNull(request)) {
             throw new EmptyRequest("Request data cannot be empty!");
@@ -64,6 +66,7 @@ public class TodoServiceImpl implements TodoService {
     }
 
     @Override
+    @Transactional
     public TodoResponse updateTodo(UpdateTodoRequest request, Integer id) {
         TodoEntity todoEntity = todoRepository.findById(id)
                 .orElseThrow(() -> new TodoNotFound("Todo not found! ID: " + id));
@@ -92,6 +95,7 @@ public class TodoServiceImpl implements TodoService {
     }
 
     @Override
+    @Transactional
     public void deleteTodo(Integer id) {
         if (todoRepository.existsById(id)) {
             todoRepository.deleteById(id);
